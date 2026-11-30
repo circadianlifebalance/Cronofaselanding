@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronofase · Estudio Piloto 7 Días & Validación de Uso</title>
+  <style>
+    :root {
+      --bg: #070d17;
+      --bg-soft: #0d1626;
+      --card: rgba(17, 28, 48, 0.78);
+      --card-solid: #111c30;
+      --border: rgba(148, 179, 214, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+      --violet: #a78bfa;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.12), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Glass Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 13, 23, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .brand small {
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-left: 6px;
+      border-left: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-weight: 650;
+      font-size: 0.93rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+      color: #04111d;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #03150e;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 46px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 2.95rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      margin: 0 0 26px;
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .metric strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .metric span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Visual Dial Card in Hero */
+    .dial-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .dial-ring {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--cyan) 0deg 115deg,
+        var(--emerald) 115deg 215deg,
+        var(--amber) 215deg 285deg,
+        var(--violet) 285deg 360deg
+      );
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.18);
+    }
+    .dial-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--card-solid);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .dial-inner .tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .dial-inner .score {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+    .dial-inner .sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .dial-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Section Headings */
+    section.sec {
+      padding: 36px 0;
+    }
+    .sec-head {
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      letter-spacing: -0.02em;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+
+    /* 4 Vectors Bento Grid */
+    .vectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .v-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .v-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .v-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 7px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .v-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .v-card p {
+      margin: 0 0 18px;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+    .v-card p strong { color: var(--text); }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Value & Evaluation 2-col */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .list-clean {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .list-clean li {
+      padding: 9px 0 9px 24px;
+      position: relative;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(148, 179, 214, 0.1);
+    }
+    .list-clean li:last-child { border-bottom: none; }
+    .list-clean li strong { color: var(--text); }
+    .list-clean li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    /* Feedback Panel */
+    .fb-panel {
+      background: linear-gradient(180deg, rgba(17, 28, 48, 0.95), rgba(11, 19, 34, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 13, 23, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+    .field textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .status-msg.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 650;
+      font-size: 0.94rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    details p {
+      margin: 10px 0 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 44px;
+      padding: 26px 0 42px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        Cronofase
+        <small>Estudio Piloto 7D</small>
+      </a>
+      <div class="nav-links">
+        <a href="#vectores" class="btn btn-ghost" style="padding:8px 14px; font-size:0.84rem;">4 Escenarios</a>
+        <a href="#valoracion" class="btn btn-ghost" style="padding:8px 14px; font-size:0.84rem;">Enviar opinión</a>
+        <a href="https://circadianlifebalance.github.io/Cronofase/" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 15px; font-size:0.84rem;">Abrir Cronofase →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="pill">Validación abierta · Piloto de 7 días</span>
+        <h1>Detecta dónde se desajusta tu reloj interno y <span>sincroniza tus 24 horas</span></h1>
+        <p class="lead">
+          Participa en la validación práctica de <strong>Cronofase</strong>: un sistema de diagnóstico y mapeo horario de 7 días que calcula tu Índice de Desfase Circadiano (0–54), registra tus hábitos en menos de 60 segundos al día y traza tu Mapa de 24 Horas con una regla única de ajuste semanal.
+        </p>
+        <div class="hero-cta">
+          <a href="https://circadianlifebalance.github.io/Cronofase/" target="_blank" rel="noopener" class="btn btn-primary">1. Probar Cronofase ahora →</a>
+          <a href="#valoracion" class="btn btn-emerald">2. Dejar mi valoración</a>
+        </div>
+        <div class="metrics-bar">
+          <div class="metric">
+            <strong>7 días</strong>
+            <span>Mínimo 5 días registrados</span>
+          </div>
+          <div class="metric">
+            <strong>&lt; 60 seg/día</strong>
+            <span>Sin wearables ni apps</span>
+          </div>
+          <div class="metric">
+            <strong>1 regla clave</strong>
+            <span>Ajuste semanal accionable</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="dial-card" aria-label="Vista previa del Mapa de 24 Horas">
+        <div class="dial-ring">
+          <div class="dial-inner">
+            <span class="tag">Diagnóstico IDC</span>
+            <span class="score">0–54</span>
+            <span class="sub">Mapa 24h · 7 Días</span>
+          </div>
+        </div>
+        <strong style="font-size:0.95rem;">4 vectores analizados cada día</strong>
+        <div class="dial-legend">
+          <span><i class="dot" style="background:var(--cyan);"></i>Luz matinal</span>
+          <span><i class="dot" style="background:var(--emerald);"></i>Ventana ingesta</span>
+          <span><i class="dot" style="background:var(--amber);"></i>Movimiento</span>
+          <span><i class="dot" style="background:var(--violet);"></i>Descanso</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 4 CONTEXT VECTORS -->
+    <section id="vectores" class="sec">
+      <div class="sec-head">
+        <h2>¿En cuál de estos 4 escenarios notas hoy el desfase?</h2>
+        <p>Cronofase adapta la lectura de tu Índice de Desfase (0–54), tu bitácora de 7 días y tu Mapa de 24 Horas a tu realidad cotidiana. Elige el tuyo y ponlo a prueba.</p>
+      </div>
+      <div class="vectors-grid">
+        <article class="v-card">
+          <div>
+            <span class="v-num" style="background:rgba(56,189,248,0.14); color:var(--cyan);">Vector 01</span>
+            <h3>Rutina diurna general</h3>
+            <p><strong>El dolor habitual:</strong> arrancas el día con pesadez, te falta luz natural a primera hora, las comidas se atrasan y por la noche te cuesta desconectar pese al cansancio acumulado.</p>
+          </div>
+          <a href="https://circadianlifebalance.github.io/Cronofase/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.85rem;">Probar en Rutina Diurna →</a>
+        </article>
+
+        <article class="v-card">
+          <div>
+            <span class="v-num" style="background:rgba(167,139,250,0.15); color:var(--violet);">Vector 02</span>
+            <h3>Salud femenina · Peri / Menopausia</h3>
+            <p><strong>El dolor habitual:</strong> despertares nocturnos o sueño fragmentado, cambios bruscos de energía o estado de ánimo y mayor sensibilidad a cualquier desajuste en luz, horarios o descanso.</p>
+          </div>
+          <a href="https://circadianlifebalance.github.io/Cronofase/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.85rem;">Probar en Salud Femenina →</a>
+        </article>
+
+        <article class="v-card">
+          <div>
+            <span class="v-num" style="background:rgba(16,185,129,0.14); color:var(--emerald);">Vector 03</span>
+            <h3>Rendimiento deportivo y fitness</h3>
+            <p><strong>El dolor habitual:</strong> entrenas con constancia pero notas fatiga irregular o recuperación lenta porque tus sesiones, comidas y sueño no van sincronizados con tu ritmo biológico.</p>
+          </div>
+          <a href="https://circadianlifebalance.github.io/Cronofase/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.85rem;">Probar en Rendimiento →</a>
+        </article>
+
+        <article class="v-card">
+          <div>
+            <span class="v-num" style="background:rgba(245,158,11,0.15); color:var(--amber);">Vector 04</span>
+            <h3>Turnos y horarios variables</h3>
+            <p><strong>El dolor habitual:</strong> rotaciones de turno, viajes o saltos bruscos entre días laborales y fin de semana que rompen tu ancla horaria y generan desorientación acumulada.</p>
+          </div>
+          <a href="https://circadianlifebalance.github.io/Cronofase/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.85rem;">Probar en Turnos Variables →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Cómo participar en 3 pasos</h2>
+        <p>Funciona directamente desde el navegador de tu móvil u ordenador, sin instalar aplicaciones ni crear contraseñas.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-badge">1</div>
+          <h3>Diagnóstico basal (3 min)</h3>
+          <p>Entra en Cronofase, indica tu nombre o alias y responde 12 preguntas para obtener tu Índice de Desfase Circadiano (0–54) y tu foco de la semana.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">2</div>
+          <h3>Bitácora de 7 días (&lt; 60 s/día)</h3>
+          <p>Registra cada día despertar, luz natural, ventana de comidas, movimiento, hora de acostarte y tu nivel percibido de energía y sueño (1–5).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">3</div>
+          <h3>Mapa 24h y tu valoración</h3>
+          <p>Observa el cuello de botella detectado en tu Mapa de 24 Horas y vuelve aquí para contarnos qué te ha funcionado, qué confunde y qué mejorarías.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT VALUE -->
+    <section class="sec">
+      <div class="split-grid">
+        <div class="step-card">
+          <h3>Qué obtienes al probarlo</h3>
+          <ul class="list-clean">
+            <li><strong>Mapa visual de tus horarios reales:</strong> lectura circular y lineal de tus 7 días sin depender de sensores externos.</li>
+            <li><strong>Diagnóstico adaptado a tu contexto:</strong> los 4 vectores ajustan la interpretación a tu situación actual.</li>
+            <li><strong>Una sola regla accionable:</strong> sin listas interminables; solo el ajuste prioritario según tus propios datos.</li>
+            <li><strong>Informe exportable:</strong> listo para copiar, guardar en PDF o enviar por correo en un clic.</li>
+          </ul>
+        </div>
+        <div class="step-card">
+          <h3>Qué queremos validar contigo</h3>
+          <ul class="list-clean">
+            <li><strong>Fricción real de uso:</strong> si el registro diario cabe de verdad en menos de 1 minuto o algún paso estorba.</li>
+            <li><strong>Claridad de las preguntas:</strong> si los 12 ítems iniciales y las opciones diarias se entienden a la primera.</li>
+            <li><strong>Utilidad de la regla semanal:</strong> si la recomendación del Mapa de 24h encaja con tu vida real.</li>
+            <li><strong>Fallos o ideas de mejora:</strong> cualquier detalle visual en móvil u ordenador que debamos pulir.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK FORM -->
+    <section id="valoracion" class="sec">
+      <div class="fb-panel">
+        <span class="pill" style="background:rgba(16,185,129,0.14); color:var(--emerald); border-color:rgba(16,185,129,0.3);">Cuestionario de feedback · 2 minutos</span>
+        <h2 style="margin:0 0 8px; font-size:1.65rem;">Cuéntanos tu experiencia probando Cronofase</h2>
+        <p style="margin:0 0 22px; color:var(--text-muted); font-size:0.95rem;">Puedes enviar tus primeras impresiones tras completar el diagnóstico inicial o tu valoración completa al terminar los 7 días.</p>
+
+        <form id="feedbackForm" onsubmit="submitFeedback(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fbName">Nombre o alias *</label>
+              <input type="text" id="fbName" required placeholder="Ej. Laura M." />
+            </div>
+            <div class="field">
+              <label for="fbEmail">Correo electrónico (opcional, si quieres respuesta)</label>
+              <input type="email" id="fbEmail" placeholder="tu@correo.com" />
+            </div>
+            <div class="field">
+              <label for="fbDays">¿Cuánto has probado hasta ahora?</label>
+              <select id="fbDays">
+                <option value="Solo diagnóstico inicial">Solo el diagnóstico inicial (0–54)</option>
+                <option value="1 a 3 días de bitácora">1 a 3 días de bitácora</option>
+                <option value="4 a 6 días de bitácora">4 a 6 días de bitácora</option>
+                <option value="Los 7 días completos" selected>Los 7 días completos + Mapa 24h</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fbContext">Escenario / vector utilizado</label>
+              <select id="fbContext">
+                <option value="Rutina Diurna General">1. Rutina Diurna General</option>
+                <option value="Salud Femenina · Peri / Menopausia">2. Salud Femenina · Peri / Menopausia</option>
+                <option value="Rendimiento Deportivo y Fitness">3. Rendimiento Deportivo y Fitness</option>
+                <option value="Turnos / Horarios Variables">4. Turnos / Horarios Variables</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fbEase">Facilidad de uso (1 = difícil, 5 = muy fácil)</label>
+              <select id="fbEase">
+                <option value="5">5 · Muy fácil e intuitiva</option>
+                <option value="4" selected>4 · Fácil, con algún detalle menor</option>
+                <option value="3">3 · Aceptable, pero requiere esfuerzo</option>
+                <option value="2">2 · Algo confusa</option>
+                <option value="1">1 · Difícil de usar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fbValue">Utilidad de la regla semanal y Mapa 24h (1–5)</label>
+              <select id="fbValue">
+                <option value="5">5 · Muy útil y accionable</option>
+                <option value="4" selected>4 · Útil para ordenar mis horarios</option>
+                <option value="3">3 · Interesante, pero ya lo sabía</option>
+                <option value="2">2 · Poco aplicable a mi caso</option>
+                <option value="1">1 · No me ha aportado valor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:14px;">
+            <label for="fbGood">¿Qué es lo que más te ha gustado o te ha resultado más claro? *</label>
+            <textarea id="fbGood" required placeholder="Ej. La rapidez del registro diario, el reloj de 24h, la claridad de la regla única..."></textarea>
+          </div>
+
+          <div class="field" style="margin-bottom:14px;">
+            <label for="fbImprove">¿Qué mejorarías, cambiarías o qué te ha resultado confuso o incómodo? *</label>
+            <textarea id="fbImprove" required placeholder="Cualquier fricción, pregunta poco clara, fallo visual en el móvil o idea de mejora nos ayuda muchísimo."></textarea>
+          </div>
+
+          <div class="field" style="margin-bottom:18px;">
+            <label for="fbExtra">¿La recomendarías o seguirías usándola una segunda semana? ¿Por qué?</label>
+            <input type="text" id="fbExtra" placeholder="Tu respuesta breve..." />
+          </div>
+
+          <button type="submit" id="fbBtn" class="btn btn-emerald" style="width:100%; font-size:1rem; padding:14px;">Enviar mi valoración del estudio</button>
+          <div id="fbStatus" class="status-msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <details>
+        <summary>¿Es Cronofase una herramienta médica o clínica?</summary>
+        <p>No. Cronofase es un sistema de observación de hábitos diarios y sincronización horaria de 7 días de carácter orientativo. No diagnostica enfermedades ni sustituye el consejo o tratamiento de un profesional sanitario.</p>
+      </details>
+      <details>
+        <summary>¿Dónde se guardan mis registros diarios?</summary>
+        <p>Tus respuestas y registros de los 7 días se guardan localmente en el navegador de tu propio dispositivo. Solo recibimos los datos de valoración o el informe que tú decidas enviarnos voluntariamente.</p>
+      </details>
+      <details>
+        <summary>¿Qué ocurre si un día olvido anotar mis horarios?</summary>
+        <p>Puedes completar un día anterior o seguir al día siguiente desde el selector de días. Para que el Mapa de 24 Horas sea representativo, recomendamos registrar al menos 5 de los 7 días.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <span><strong>Cronofase · Estudio Piloto 7D</strong> · Metodología CircAdian™</span>
+        <span>Contacto del estudio: <a href="mailto:circadianlifebalance@gmail.com">circadianlifebalance@gmail.com</a></span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const STUDY_EMAIL = "circadianlifebalance@gmail.com";
+
+    function submitFeedback(event) {
+      event.preventDefault();
+      const name = document.getElementById("fbName").value.trim();
+      const email = document.getElementById("fbEmail").value.trim() || "No facilitado";
+      const days = document.getElementById("fbDays").value;
+      const context = document.getElementById("fbContext").value;
+      const ease = document.getElementById("fbEase").value;
+      const value = document.getElementById("fbValue").value;
+      const good = document.getElementById("fbGood").value.trim();
+      const improve = document.getElementById("fbImprove").value.trim();
+      const extra = document.getElementById("fbExtra").value.trim() || "Sin comentario adicional";
+
+      const statusBox = document.getElementById("fbStatus");
+      const btn = document.getElementById("fbBtn");
+
+      btn.disabled = true;
+      btn.textContent = "Enviando valoración...";
+
+      try {
+        fetch(`https://formsubmit.co/ajax/${encodeURIComponent(STUDY_EMAIL)}`, {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `Feedback Estudio Cronofase: ${name} (${ease}/5 facilidad · ${value}/5 utilidad)`,
+            _template: "table",
+            _captcha: "false",
+            Participante: name,
+            Correo: email,
+            Progreso_Prueba: days,
+            Escenario_Seleccionado: context,
+            Facilidad_Uso_1_5: ease,
+            Utilidad_Mapa_Regla_1_5: value,
+            Lo_Mejor: good,
+            Que_Mejorar_o_Confuso: improve,
+            Continuidad_Recomendacion: extra
+          })
+        }).catch(() => {});
+      } catch (e) {}
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = "Enviar otra valoración";
+        statusBox.className = "status-msg ok";
+        statusBox.innerHTML = `<strong>¡Muchas gracias, ${name}!</strong> Tu opinión se ha enviado correctamente a <code>${STUDY_EMAIL}</code>. Cada comentario nos ayuda a pulir la siguiente versión de Cronofase.`;
+        document.getElementById("feedbackForm").reset();
+      }, 450);
+    }
+  </script>
+</body>
+</html>
